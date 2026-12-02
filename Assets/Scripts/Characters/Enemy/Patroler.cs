@@ -31,7 +31,6 @@ public class Patroler : MonoBehaviour
         if (transform.position.x == _patrolingPoints[_currentPoint].position.x)
         {
             _currentPoint = (_currentPoint + 1) % _patrolingPoints.Length;
-
             if (_patrolingPoints[_currentPoint].position.x > transform.position.x)
             {
                 transform.rotation = Quaternion.Euler(_frontDirection);

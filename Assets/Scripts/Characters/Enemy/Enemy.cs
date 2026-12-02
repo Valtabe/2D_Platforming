@@ -1,6 +1,7 @@
+using System;
 using UnityEngine;
 
-public class Enemy : MonoBehaviour
+public class Enemy : Character
 {
     [SerializeField] private Patroler _patroler;
     [SerializeField] private Seeker _seeker;
@@ -77,9 +78,4 @@ public class Enemy : MonoBehaviour
 
     private void PlayAttackAnimation() =>
         _animationHandler.PlayAttack();
-
-    private void Dead()
-    {
-        Destroy(gameObject);
-    }
 }

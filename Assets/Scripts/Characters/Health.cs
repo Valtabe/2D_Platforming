@@ -1,4 +1,5 @@
 using System;
+using System.Security.Cryptography.X509Certificates;
 using UnityEngine;
 
 public class Health : MonoBehaviour, IDamageable
@@ -8,15 +9,18 @@ public class Health : MonoBehaviour, IDamageable
     [SerializeField] private float _currentValue;
 
     public event Action Died;
+    public event Action<float, float> HealthChanged;
 
     public void Start()
     {
         _currentValue = _maxValue;
+        HealthChanged?.Invoke(_currentValue, _maxValue);
     }
 
     public void TakeDamage(float damageValue)
     {
         _currentValue -= damageValue;
+        HealthChanged?.Invoke(_currentValue, _maxValue);
 
         if (_currentValue < _minValue)
         {
@@ -28,6 +32,7 @@ public class Health : MonoBehaviour, IDamageable
     public void Regenerate(float value)
     {
         _currentValue += value;
+        HealthChanged?.Invoke(_currentValue, _maxValue);
 
         if (_currentValue > _maxValue)
         {

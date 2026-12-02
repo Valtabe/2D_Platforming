@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class Player : MonoBehaviour
+public class Player :  Character
 {
     [SerializeField] private Wallet _wallet;
     [SerializeField] private ItemTaker _itemTaker;
@@ -11,8 +11,6 @@ public class Player : MonoBehaviour
     [SerializeField] private InputReader _inputReader;
     [SerializeField] private Mover _mover;
     [SerializeField] private Jumper _jumper;
-
-    public event Action Died;
 
     private void OnEnable()
     {
@@ -45,11 +43,5 @@ public class Player : MonoBehaviour
     {
         _animator.PlayAttack();
         _attacker.Attack();
-    }
-
-    private void Dead()
-    {
-        Died?.Invoke();
-        Destroy(gameObject);
     }
 }
