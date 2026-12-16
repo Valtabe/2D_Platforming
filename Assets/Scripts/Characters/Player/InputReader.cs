@@ -5,12 +5,14 @@ public class InputReader : MonoBehaviour
 {
     private readonly string _horizontal = "Horizontal";
     private readonly KeyCode _jumpButton = KeyCode.Space;
-    private readonly KeyCode _attackButton = KeyCode.F;    
+    private readonly KeyCode _attackButton = KeyCode.F;
+    private readonly KeyCode _abilityButton = KeyCode.E;
 
     public event Action<float> DirectionInputing;
     public event Action<bool> DirectionButtonStateChange;
     public event Action JumpInputing;
     public event Action AttackInputing;
+    public event Action AbilityInputing;
 
     private bool _isHorizontalInput = false;
 
@@ -45,6 +47,11 @@ public class InputReader : MonoBehaviour
         if (Input.GetKeyDown(_attackButton))
         {
             AttackInputing?.Invoke();
+        }
+
+        if (Input.GetKeyDown(_abilityButton))
+        { 
+            AbilityInputing?.Invoke();
         }
     }
 }

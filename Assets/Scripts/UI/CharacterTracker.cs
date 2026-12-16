@@ -1,12 +1,19 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class CharacterTracker : MonoBehaviour
 {
     [SerializeField] private Character _targetCharacter;
     [SerializeField] private float _yOffset;
+
+    private void OnEnable()
+    {
+        _targetCharacter.Died += Clear;
+    }
+
+    private void OnDisable()
+    {
+        _targetCharacter.Died -= Clear;
+    }
 
     private void LateUpdate()
     {
@@ -14,5 +21,10 @@ public class CharacterTracker : MonoBehaviour
         position.x = _targetCharacter.transform.position.x;
         position.y = _targetCharacter.transform.position.y + _yOffset;
         transform.position = position;
+    }
+
+    private void Clear()
+    {
+        Destroy(gameObject);
     }
 }

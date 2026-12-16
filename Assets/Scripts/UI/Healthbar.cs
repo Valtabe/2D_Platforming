@@ -1,7 +1,5 @@
-using System.Collections;
 using UnityEngine.UI;
 using UnityEngine;
-using Unity.VisualScripting;
 
 public class Healthbar : MonoBehaviour
 {
